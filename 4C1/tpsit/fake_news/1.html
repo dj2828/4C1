@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuovi traguardi nella transizione energetica globale - Mondo Aggiornato</title>
+    <style>
+        :root {
+            /* Bianco sporco / carta di giornale per la lettura */
+            --paper-bg: #F8F6F2;
+            /* Grigio antracite caldo per il testo (meno stancante del nero puro) */
+            --text-color: #1f1e1c;
+            --accent-color: #0052d4;
+            --border-color: #e6e2da;
+            --secondary-text: #5c5a55;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            /* Sfondo esterno dell'intera pagina: mix blu/azzurro */
+            background: linear-gradient(135deg, #00419e 0%, #1a66cc 50%, #4da1ff 100%);
+            background-attachment: fixed;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.75;
+            min-height: 100vh;
+        }
+
+        /* Colonna centrale centrale unica tipo "foglio di giornale" appoggiato sullo sfondo blu */
+        .page-sheet {
+            max-width: 780px;
+            margin: 0 auto;
+            background-color: var(--paper-bg);
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-name {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--text-color);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .back-link {
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        main {
+            padding: 3rem 2.5rem;
+            flex: 1;
+        }
+
+        .article-meta {
+            font-size: 0.85rem;
+            color: var(--secondary-text);
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .category {
+            color: var(--accent-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            line-height: 1.2;
+            margin: 0 0 1.2rem 0;
+            letter-spacing: -0.5px;
+        }
+
+        .lead {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            line-height: 1.55;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        #article-body p {
+            margin-bottom: 1.5rem;
+            font-size: 1.08rem;
+        }
+
+        #article-body h2 {
+            font-size: 1.45rem;
+            margin: 2.5rem 0 1rem 0;
+            letter-spacing: -0.3px;
+        }
+
+        blockquote {
+            border-left: 3px solid var(--accent-color);
+            margin: 2rem 0;
+            padding-left: 1.2rem;
+            font-style: italic;
+            color: var(--secondary-text);
+            background-color: rgba(0, 82, 212, 0.03);
+            padding: 1rem 1.2rem;
+        }
+
+        footer {
+            padding: 2rem 2.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--secondary-text);
+            text-align: center;
+        }
+
+        @media (max-width: 780px) {
+            header, main, footer {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+            h1 {
+                font-size: 1.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-sheet">
+        <header>
+            <a href="./" class="site-name">Mondo Aggiornato</a>
+            <a href="./" class="back-link">&larr; Tutte le notizie</a>
+        </header>
+
+        <main>
+            <article>
+                <img src="https://framerusercontent.com/images/VwQnnOO3BRjVDdHzpbnKTvPAlQ.jpg?scale-down-to=1024&width=1122&height=748" class="ph hero-img" role="img" aria-label="Immagine segnaposto dell’articolo in evidenza" style="
+                    object-fit: cover;
+                    object-position: center;
+                    width: stretch;
+                    aspect-ratio: 16/9;
+                    margin-bottom: 1.5rem;
+                    border-radius: 20px;
+                    "></img>
+                <div class="article-meta">
+                    <span class="category">Istruzione &amp; Neurotecnologia</span>
+                    <span>28 Novembre 2026</span>
+                </div>
+
+                <h1>Sensori sulla fronte per misurare l'attenzione in classe: quando la scuola monitora le onde cerebrali</h1>
+                
+                <p class="lead">Dalle sperimentazioni nelle scuole cinesi ai laboratori di neuroscienze di Harvard e del MIT, l'uso di fascette elettroencefalografiche (EEG) per rilevare in tempo reale se uno studente è concentrato o distratto è già realtà, sollevando forti interrogativi etici sul futuro dell'apprendimento.</p>
+
+                <div id="article-body">
+                    
+                </div>
+            </article>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Mondo Aggiornato</p>
+        </footer>
+    </div>
+
+    <script>
+        const div = document.getElementById('article-body');
+
+        const bodyArticolo = `
+            Mentre in molti Paesi si discute dell'impatto degli smartphone sul rendimento scolastico, alcune sperimentazioni internazionali hanno già portato nelle aule dispositivi indossabili capaci di leggere direttamente l'attività elettrica del cervello. Il caso più noto riguarda l'adozione di speciali cerchietti dotati di sensori frontali — sviluppati inizialmente da startup nate in ambienti accademici statunitensi e poi testati su larga scala in diverse scuole primarie in Cina — progettati per misurare i livelli di attenzione degli alunni durante le lezioni.
+            Il funzionamento si basa sull'elettroencefalografia (EEG): tre elettrodi posizionati sulla fronte e dietro le orecchie rilevano i segnali elettrici dei neuroni e li trasmettono a un algoritmo che calcola in tempo reale il grado di concentrazione. Una luce LED integrata sul dispositivo cambia colore a seconda dello stato mentale dello studente — illuminandosi di rosso in caso di massima concentrazione e di blu quando la mente vaga — mentre un sistema centralizzato invia report dettagliati sul rendimento attentivo direttamente ai computer degli insegnanti e agli smartphone dei genitori, come documentato dalle inchieste di Wang et al. (2019) e dal report del MIT Technology Review (2019).
+            Secondo i sostenitori di queste tecnologie, i dati raccolti permetterebbero ai docenti di individuare subito quali spiegazioni risultano più efficaci e quali studenti necessitano di supporto. Tuttavia, neuroscienziati ed esperti di etica digitale come Zuboff (2019) e Hari (2022) avvertono che trasformare l'attenzione in un parametro sorvegliato costantemente rischia di generare forte ansia da prestazione e di abituare le nuove generazioni a un controllo continuo dei propri processi mentali, riducendo lo spazio per la riflessione libera e autonoma.
+        `;
+        const righe = bodyArticolo
+            .trim()
+            .split('\n')
+            .map(riga => riga.trim())
+
+        righe.forEach(riga => {
+            const p = document.createElement('p');
+            p.innerText = riga;
+            div.appendChild(p);
+        });
+    </script>
+</body>
+</html>

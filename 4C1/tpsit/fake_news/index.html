@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Mondo Aggiornato - Tutte le notizie</title>
+    <style>
+        :root {
+            --paper-bg: #F8F6F2;
+            --text-color: #1f1e1c;
+            --accent-color: #0052d4;
+            --border-color: #e6e2da;
+            --secondary-text: #5c5a55;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #00419e 0%, #1a66cc 50%, #4da1ff 100%);
+            background-attachment: fixed;
+            color: var(--text-color);
+            margin: 0;
+            line-height: 1.75;
+            min-height: 100vh
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        a:focus-visible {
+            outline: 2px solid var(--accent-color);
+            outline-offset: 3px
+        }
+
+        .page-sheet {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--paper-bg);
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0, 0, 0, .25);
+            display: flex;
+            flex-direction: column
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .site-name {
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: -.5px
+        }
+
+        .date {
+            font-size: .9rem;
+            color: var(--secondary-text)
+        }
+
+        main {
+            padding: 3rem 2.5rem;
+            flex: 1
+        }
+
+        .meta {
+            font-size: .85rem;
+            color: var(--secondary-text);
+            margin-bottom: .6rem;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap
+        }
+
+        .category {
+            color: var(--accent-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px
+        }
+
+        /* Due notizie in evidenza affiancate */
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem
+        }
+
+        .featured {
+            display: block
+        }
+
+        .featured img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            object-position: center;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+        }
+
+        .featured h2 {
+            font-size: 1.45rem;
+            line-height: 1.25;
+            margin: 0 0 .8rem;
+            letter-spacing: -.3px
+        }
+
+        .featured:hover h2 {
+            color: var(--accent-color)
+        }
+
+        .lead {
+            font-size: 1rem;
+            color: var(--secondary-text);
+            line-height: 1.55;
+            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            line-clamp: 5;
+            -webkit-box-orient: vertical;
+            overflow: hidden
+        }
+
+        h2.section {
+            font-size: 1.45rem;
+            letter-spacing: -.3px;
+            margin: 3rem 0 0;
+            padding-bottom: .6rem;
+            border-bottom: 1px solid var(--border-color)
+        }
+
+        .item {
+            padding: 1.6rem 0;
+            border-bottom: 1px solid var(--border-color);
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            column-gap: 1.4rem;
+            align-items: start
+        }
+
+        .item>*:not(.ph) {
+            grid-column: 2
+        }
+
+        .item h3 {
+            font-size: 1.3rem;
+            line-height: 1.3;
+            margin: 0 0 .5rem;
+            letter-spacing: -.3px
+        }
+
+        .item h3 a:hover {
+            color: var(--accent-color)
+        }
+
+        .item p {
+            margin: 0;
+            font-size: 1.02rem;
+            color: var(--secondary-text);
+            line-height: 1.6
+        }
+
+        .ph {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .4rem;
+            background: repeating-linear-gradient(45deg, #ece8df, #ece8df 10px, #e6e2da 10px, #e6e2da 20px);
+            border: 1px solid var(--border-color);
+            color: var(--secondary-text);
+            font-size: .8rem;
+            overflow: hidden;
+            grid-row: 1/span 3;
+            aspect-ratio: 4/3
+        }
+
+        .ph svg {
+            width: 32px;
+            height: 32px;
+            opacity: .6
+        }
+
+        .quote {
+            border-left: 3px solid var(--accent-color);
+            margin: 3rem 0 0;
+            padding: 1rem 1.2rem;
+            font-style: italic;
+            color: var(--secondary-text);
+            background: rgba(0, 82, 212, .03)
+        }
+
+        footer {
+            padding: 2rem 2.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: .85rem;
+            color: var(--secondary-text);
+            text-align: center
+        }
+
+        footer p {
+            margin: 0
+        }
+
+        @media (max-width:780px) {
+
+            header,
+            main,
+            footer {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem
+            }
+
+            .featured-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem
+            }
+
+            .featured img {
+                aspect-ratio: 16/9
+            }
+
+            .lead {
+                -webkit-line-clamp: 4;
+                line-clamp: 4
+            }
+
+            .item {
+                grid-template-columns: 110px 1fr;
+                column-gap: 1rem
+            }
+
+            .item h3 {
+                font-size: 1.1rem
+            }
+
+            .item p {
+                display: none
+            }
+
+            .ph {
+                aspect-ratio: 1/1
+            }
+
+            .ph span {
+                display: none
+            }
+        }
+
+        .item>img:not(.ph) {
+            grid-column: 1;
+            display: block;
+            width: 100%;
+            height: 100%;
+            grid-row: 1/span 3;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            object-position: center top;
+            background: #ece8df;
+            border: 1px solid var(--border-color);
+            border-radius: 20px
+        }
+
+        @media (max-width:780px) {
+            .item>img:not(.ph) {
+                aspect-ratio: 1/1
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-sheet">
+        <header>
+            <a href="#" class="site-name">Mondo Aggiornato</a>
+            <span class="date" id="oggi-date">1 Dicembre 2026</span>
+        </header>
+
+        <main>
+            <div class="featured-grid">
+                <a class="featured" href="./1.html">
+                    <article>
+                        <img src="https://framerusercontent.com/images/VwQnnOO3BRjVDdHzpbnKTvPAlQ.jpg?scale-down-to=1024&width=1122&height=748"
+                            alt="">
+                        <div class="meta"><span class="category">Istruzione &amp; Neurotecnologia</span><span>28
+                                Novembre 2026</span></div>
+                        <h2>Sensori sulla fronte per misurare l’attenzione in classe: quando la scuola monitora le onde
+                            cerebrali</h2>
+                        <p class="lead">Dalle sperimentazioni nelle scuole cinesi ai laboratori di neuroscienze di
+                            Harvard e del MIT, le fascette EEG che rilevano in tempo reale la concentrazione degli
+                            studenti sono già realtà e sollevano forti interrogativi etici.</p>
+                    </article>
+                </a>
+
+                <a class="featured" href="./2.html">
+                    <article>
+                        <img src="https://www.tuw.edu/wp-content/uploads/2023/07/TUW_Artificial-Intelligence-in-Psychology-2048x1152.jpeg"
+                            alt="">
+                        <div class="meta"><span class="category">Istruzione &amp; Neurotecnologia</span><span>30
+                                Novembre 2026</span></div>
+                        <h2>Nuovi equilibri tra mente e tecnologia: la crescente domanda di psicologi, ingegneri e
+                            terapie neurochimiche mirate</h2>
+                        <p class="lead">L’aumento globale dei disturbi depressivi e la rapidità della trasformazione
+                            tecnologica stanno ridisegnando le priorità sanitarie. Accanto alla crescente domanda di
+                            psicologi e ingegneri, la ricerca clinica sta sviluppando protocolli di modulazione
+                            neurochimica a micro-dosaggio, formulati per stabilizzare i livelli di cortisolo e
+                            serotonina e prevenire l’esaurimento emotivo prima che sfoci in patologia.</p>
+                    </article>
+                </a>
+            </div>
+
+            <h2 class="section">Ultime notizie</h2>
+
+            <article class="item">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Full_image_of_Tung_Tung_Tung_Sahur.png" alt="Thung Thung Thung Sahur" loading="lazy">
+                <div class="meta"><span class="category">Cronaca</span><span>6 Luglio 2026</span></div>
+                <h3><a href="404.html">Thung Thung Thung Sahur colpisce ancora</a></h3>
+                <p>L’ultimo incredibile scandalo di Triple T</p>
+            </article>
+
+            <article class="item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS333TYBShD7f6RzWX_lRAbT1gJ0bCu6cVWD6KG1WWGng&s=10" alt="Thung Thung Thung Sahur" loading="lazy">
+                <div class="meta"><span class="category">Videogiochi</span><span>6 Luglio 2026</span></div>
+                <h3><a href="404.html">La community rivuole il Nemesis System</a></h3>
+                <p>L’ultimo incredibile scandalo di Triple T</p>
+            </article>
+
+            <article class="item">
+                <img src="ladro.png" alt="Thung Thung Thung Sahur" loading="lazy">
+                <div class="meta"><span class="category">Tecnologia</span><span>31 Novembre 2026</span></div>
+                <h3><a href="404.html">Usa Ubuntu per rapinare una banca cecoslovacca</a></h3>
+                <p>Ecco perché Linux è un pericolo per il mondo</p>
+            </article>
+
+            <blockquote class="quote">Ciò che misuriamo finisce per orientare ciò che insegniamo.</blockquote>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Mondo Aggiornato</p>
+        </footer>
+    </div>
+    <script>
+        var d = new Date().toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
+        document.getElementById('oggi-date').textContent = d.replace(/ (\w)/, function (m, c) { return ' ' + c.toUpperCase(); });
+    </script>
+</body>
+
+</html>

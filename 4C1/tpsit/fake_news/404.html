@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Pagina non trovata - Mondo Aggiornato</title>
+    <style>
+        :root {
+            /* Bianco sporco / carta di giornale per la lettura */
+            --paper-bg: #F8F6F2;
+            /* Grigio antracite caldo per il testo */
+            --text-color: #1f1e1c;
+            --accent-color: #0052d4;
+            --border-color: #e6e2da;
+            --secondary-text: #5c5a55;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #00419e 0%, #1a66cc 50%, #4da1ff 100%);
+            background-attachment: fixed;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.75;
+            min-height: 100vh;
+        }
+
+        .page-sheet {
+            max-width: 780px;
+            margin: 0 auto;
+            background-color: var(--paper-bg);
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-name {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--text-color);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .back-link {
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        main {
+            padding: 4rem 2.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .article-meta {
+            font-size: 0.85rem;
+            color: var(--secondary-text);
+            margin-bottom: 0.8rem;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .category {
+            color: var(--accent-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .error-code {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--accent-color);
+            margin: 0 0 1rem 0;
+            letter-spacing: -2px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin: 0 0 1.2rem 0;
+            letter-spacing: -0.5px;
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            color: var(--secondary-text);
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        blockquote {
+            border-left: 3px solid var(--accent-color);
+            margin: 0 0 2.5rem 0;
+            font-style: italic;
+            color: var(--secondary-text);
+            background-color: rgba(0, 82, 212, 0.03);
+            padding: 1rem 1.2rem;
+        }
+
+        .btn-home {
+            display: inline-block;
+            align-self: flex-start;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-home:hover {
+            background-color: #00419e;
+        }
+
+        footer {
+            padding: 2rem 2.5rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: var(--secondary-text);
+            text-align: center;
+        }
+
+        @media (max-width: 780px) {
+            header, main, footer {
+                padding-left: 1.5rem;
+                padding-right: 1.5rem;
+            }
+            .error-code {
+                font-size: 4rem;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-sheet">
+        <header>
+            <a href="./" class="site-name">Mondo Aggiornato</a>
+            <a href="./" class="back-link">&larr; Tutte le notizie</a>
+        </header>
+
+        <main>
+            <div class="article-meta">
+                <span class="category">Edizione Straordinaria &bull; Errore 404</span>
+                <span id="oggi-date">1 Dicembre 2026</span>
+            </div>
+
+            <div class="error-code">404</div>
+
+            <h1>Articolo non trovato: questa pagina non è mai andata in stampa</h1>
+            
+            <p class="lead">Il link che hai seguito potrebbe essere stato rimosso, rinominato o non essere mai esistito nei nostri archivi.</p>
+
+            <blockquote>
+                «Anche nelle migliori redazioni qualche foglio finisce fuori posto: torna in prima pagina per leggere le ultime notizie.»
+            </blockquote>
+
+            <a href="./" class="btn-home">&larr; Torna alla prima pagina</a>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Mondo Aggiornato</p>
+        </footer>
+    </div>
+
+    <script>
+        const oggi = new Date().toLocaleDateString('it-IT', { 
+            day: 'numeric', 
+            month: 'long', 
+            year: 'numeric' 
+        });
+        document.getElementById('oggi-date').innerText = oggi.replace(/\b[a-z]/, c => c.toUpperCase());
+    </script>
+</body>
+</html>
